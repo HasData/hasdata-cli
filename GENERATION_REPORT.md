@@ -1,8 +1,8 @@
 # Generation Report
 
-Generated at: 2026-11-30T07:06:41Z
+Generated at: 2026-12-05T07:03:27Z
 
-## APIs generated (87)
+## APIs generated (89)
 - airbnb-listing
 - airbnb-property
 - amazon-product
@@ -10,6 +10,7 @@ Generated at: 2026-11-30T07:06:41Z
 - amazon-seller
 - amazon-seller-products
 - web-scraping
+- baidu-serp-api
 - bing-serp
 - booking-place
 - booking-search
@@ -21,6 +22,7 @@ Generated at: 2026-11-30T07:06:41Z
 - google-gemini
 - glassdoor-job
 - glassdoor-listing
+- glassdoor-reviews-api
 - google-maps
 - google-maps-contributor-reviews
 - google-maps-photos

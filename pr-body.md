@@ -1,69 +1,16 @@
 ## Changes
 
- GENERATION_REPORT.md                |  97 +++++++++++++++++--------------
- cmd/gen_airbnb_listing.go           |   2 +-
- cmd/gen_airbnb_property.go          |   2 +-
- cmd/gen_amazon_product.go           |   2 +-
- cmd/gen_amazon_search.go            |   2 +-
- cmd/gen_amazon_seller.go            |   2 +-
- cmd/gen_amazon_seller_products.go   |   2 +-
- cmd/gen_booking_place.go            |   2 +-
- cmd/gen_booking_search.go           |   2 +-
- cmd/gen_chat_gpt_chat.go            |   2 +-
- cmd/gen_glassdoor_job.go            |   2 +-
- cmd/gen_glassdoor_listing.go        |   2 +-
- cmd/gen_google_ai_mode.go           |   2 +-
- cmd/gen_google_events.go            |   2 +-
- cmd/gen_google_finance.go           |   2 +-
- cmd/gen_google_flights.go           |   2 +-
- cmd/gen_google_flights_deals.go     |   2 +-
- cmd/gen_google_gemini.go            |   2 +-
- cmd/gen_google_hotels.go            |   2 +-
- cmd/gen_google_images.go            |   2 +-
- cmd/gen_google_immersive_product.go |   2 +-
- cmd/gen_google_news.go              |   2 +-
- cmd/gen_google_serp.go              |   2 +-
- cmd/gen_google_serp_light.go        |   2 +-
- cmd/gen_google_shopping.go          |   2 +-
- cmd/gen_google_short_videos.go      |   2 +-
- cmd/gen_google_trends.go            |   2 +-
- cmd/gen_indeed_job.go               |   2 +-
- cmd/gen_indeed_listing.go           |   2 +-
- cmd/gen_redfin_listing.go           |   2 +-
- cmd/gen_redfin_property.go          |   2 +-
- cmd/gen_shopify_collections.go      |   2 +-
- cmd/gen_shopify_products.go         |   2 +-
- cmd/gen_tiktok_shop_category_api.go |   2 +-
- cmd/gen_tiktok_shop_product_api.go  |   2 +-
- cmd/gen_tiktok_shop_search_api.go   |   2 +-
- cmd/gen_tiktok_shop_store_api.go    |   2 +-
- cmd/gen_tripadvisor_place.go        |   2 +-
- cmd/gen_tripadvisor_reviews.go      |   2 +-
- cmd/gen_tripadvisor_search.go       |   2 +-
- cmd/gen_trustpilot_company_api.go   |   2 +-
- cmd/gen_trustpilot_reviews_api.go   |   2 +-
- cmd/gen_trustpilot_search_api.go    |   2 +-
- cmd/gen_walmart_product.go          |   2 +-
- cmd/gen_walmart_reviews.go          |   2 +-
- cmd/gen_walmart_search.go           |   2 +-
- cmd/gen_web_scraping.go             |   2 +-
- cmd/gen_yellowpages_place.go        |   2 +-
- cmd/gen_yellowpages_search.go       |   2 +-
- cmd/gen_yelp_place.go               |   2 +-
- cmd/gen_yelp_reviews.go             |   2 +-
- cmd/gen_yelp_search.go              |   2 +-
- cmd/gen_zillow_listing.go           |   2 +-
- cmd/gen_zillow_property.go          |   2 +-
- internal/gen/spec-hash.txt          |   2 +-
- pr-body.md                          | 111 ------------------------------------
- 56 files changed, 107 insertions(+), 209 deletions(-)
+ GENERATION_REPORT.md       |   6 +-
+ internal/gen/spec-hash.txt |   2 +-
+ pr-body.md                 | 151 ---------------------------------------------
+ 3 files changed, 5 insertions(+), 154 deletions(-)
 
 ## Generation Report
 # Generation Report
 
-Generated at: 2026-11-30T07:06:41Z
+Generated at: 2026-12-05T07:03:27Z
 
-## APIs generated (87)
+## APIs generated (89)
 - airbnb-listing
 - airbnb-property
 - amazon-product
@@ -71,6 +18,7 @@ Generated at: 2026-11-30T07:06:41Z
 - amazon-seller
 - amazon-seller-products
 - web-scraping
+- baidu-serp-api
 - bing-serp
 - booking-place
 - booking-search
@@ -82,6 +30,7 @@ Generated at: 2026-11-30T07:06:41Z
 - google-gemini
 - glassdoor-job
 - glassdoor-listing
+- glassdoor-reviews-api
 - google-maps
 - google-maps-contributor-reviews
 - google-maps-photos
