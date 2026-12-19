@@ -202,8 +202,8 @@ func newSkyscannerFlightsApiCmd() *cobra.Command {
 	cmd.Flags().StringVar(&p_multiCityJsonVar, "multi-city-json", "", "multiCityJson Multi-City Legs: A JSON array of 2 to 6 legs in travel order for a 'multiCity' trip, each with 'departureId', 'arrivalId' and 'outboundDate'.\n")
 	cmd.Flags().BoolVar(&p_nearbyArrivalAirportsVar, "nearby-arrival-airports", false, "nearbyArrivalAirports Add Nearby Arrival Airports: Whether to also search airports near the arrival location.\n")
 	cmd.Flags().BoolVar(&p_nearbyDepartureAirportsVar, "nearby-departure-airports", false, "nearbyDepartureAirports Add Nearby Departure Airports: Whether to also search airports near the departure location.\n")
-	cmd.Flags().StringVar(&p_outboundDateVar, "outbound-date", "2026-12-16", "outboundDate Outbound Date: The outbound (departure) date of the trip.\n")
-	cmd.Flags().StringVar(&p_returnDateVar, "return-date", "2026-12-23", "returnDate Return Date: The return date of the trip, used for a 'roundTrip'.\n")
+	cmd.Flags().StringVar(&p_outboundDateVar, "outbound-date", "2027-01-14", "outboundDate Outbound Date: The outbound (departure) date of the trip.\n")
+	cmd.Flags().StringVar(&p_returnDateVar, "return-date", "2027-01-21", "returnDate Return Date: The return date of the trip, used for a 'roundTrip'.\n")
 	cmd.Flags().StringVar(&p_sortByVar, "sort-by", "", "sortBy Sort By: The order the itineraries are returned in.\n [allowed: best|cheapest|fastest|outboundDepartureTime|returnDepartureTime]")
 	_ = cmd.RegisterFlagCompletionFunc("sort-by", func(*cobra.Command, []string, string) ([]string, cobra.ShellCompDirective) {
 		return []string{"best", "cheapest", "fastest", "outboundDepartureTime", "returnDepartureTime"}, cobra.ShellCompDirectiveNoFileComp
