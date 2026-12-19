@@ -29,11 +29,6 @@ func newTiktokDiscoverApiCmd() *cobra.Command {
 		Long:  "The TikTok Discover Scraper API returns the videos of a TikTok discover page (tiktok.com/discover/<keyword>), such as \"tiktok trends\". Each video includes description, hashtags, stats, categories, cover and playable URLs, music, and its author with follower counts. Results are paginated with a token.\n\nEndpoint: GET https://api.hasdata.com/scrape/tiktok/discover\nCost: 10 credits per call.",
 		Args:  cobra.NoArgs,
 		PreRunE: func(c *cobra.Command, _ []string) error {
-			if c.Flags().Changed("country") {
-				if err := validateEnumString("country", p_countryVar, []string{"US", "CA", "MX", "BR", "AR", "CO", "CL", "GB", "DE", "FR", "IT", "ES", "NL", "PL", "SE", "IE", "TR", "JP", "KR", "ID", "SG", "TH", "VN", "PH", "AU", "IL"}); err != nil {
-					return err
-				}
-			}
 			return nil
 		},
 		RunE: func(c *cobra.Command, _ []string) error {
@@ -57,10 +52,7 @@ func newTiktokDiscoverApiCmd() *cobra.Command {
 			return WriteResponse(c, resp)
 		},
 	}
-	cmd.Flags().StringVar(&p_countryVar, "country", "US", "country Country: Country whose TikTok users see the videos. [allowed: US|CA|MX|BR|AR|CO|CL|GB|DE|FR|IT|ES|NL|PL|SE|IE|TR|JP|KR|ID|SG|TH|VN|PH|AU|IL]")
-	_ = cmd.RegisterFlagCompletionFunc("country", func(*cobra.Command, []string, string) ([]string, cobra.ShellCompDirective) {
-		return []string{"US", "CA", "MX", "BR", "AR", "CO", "CL", "GB", "DE", "FR", "IT", "ES", "NL", "PL", "SE", "IE", "TR", "JP", "KR", "ID", "SG", "TH", "VN", "PH", "AU", "IL"}, cobra.ShellCompDirectiveNoFileComp
-	})
+	cmd.Flags().StringVar(&p_countryVar, "country", "US", "country Country: Routes the request through this country, so TikTok shows the videos its users there see. Without it, any country is used. TikTok groups countries into regions, so nearby countries often return mostly the same videos (for example 'GB', 'DE' and 'FR').")
 	cmd.Flags().StringVar(&p_keywordVar, "keyword", "tiktok trends", "keyword Keyword: The discover page keyword, as words or as the page slug. (required)")
 	_ = cmd.MarkFlagRequired("keyword")
 	cmd.Flags().StringVar(&p_nextPageTokenVar, "next-page-token", "", "nextPageToken Next Page Token: Pagination token returned by the previous response.")

@@ -20,6 +20,8 @@ var (
 
 func newAmazonProductCmd() *cobra.Command {
 	var p_asinVar string
+	var p_deliveryAreaVar string
+	var p_deliveryCityVar string
 	var p_deliveryZipVar string
 	var p_domainVar string
 	var p_languageVar string
@@ -29,7 +31,7 @@ func newAmazonProductCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "amazon-product",
 		Short: "Amazon Product Scraper API  (10 credits/call)",
-		Long:  "The Amazon Product Scraper API allows users to get product details from Amazon based on the specified ASIN and domain. This API enables retrieving detailed information about a specific product on Amazon.\n\nEndpoint: GET https://api.hasdata.com/scrape/amazon/product\nCost: 10 credits per call.",
+		Long:  "The Amazon Product Scraper API allows users to get product details from Amazon based on the specified ASIN and domain. This API enables retrieving detailed information about a specific product on Amazon. On amazon.ae, amazon.sa and amazon.eg, Amazon sets delivery by city, so use deliveryCity there (and deliveryArea on amazon.ae) instead of deliveryZip.\n\nEndpoint: GET https://api.hasdata.com/scrape/amazon/product\nCost: 10 credits per call.",
 		Args:  cobra.NoArgs,
 		PreRunE: func(c *cobra.Command, _ []string) error {
 			if c.Flags().Changed("domain") {
@@ -47,6 +49,12 @@ func newAmazonProductCmd() *cobra.Command {
 			}
 			params := url.Values{}
 			params.Set("asin", p_asinVar)
+			if c.Flags().Changed("delivery-area") {
+				params.Set("deliveryArea", p_deliveryAreaVar)
+			}
+			if c.Flags().Changed("delivery-city") {
+				params.Set("deliveryCity", p_deliveryCityVar)
+			}
 			if c.Flags().Changed("delivery-zip") {
 				params.Set("deliveryZip", p_deliveryZipVar)
 			}
@@ -71,6 +79,8 @@ func newAmazonProductCmd() *cobra.Command {
 	}
 	cmd.Flags().StringVar(&p_asinVar, "asin", "B0DHJ7SBDR", "asin ASIN: The Amazon Standard Identification Number (ASIN) of the product. (required)")
 	_ = cmd.MarkFlagRequired("asin")
+	cmd.Flags().StringVar(&p_deliveryAreaVar, "delivery-area", "Al Barsha", "deliveryArea Delivery Area: Area within the delivery city.")
+	cmd.Flags().StringVar(&p_deliveryCityVar, "delivery-city", "Dubai", "deliveryCity Delivery City: City of the delivery location.")
 	cmd.Flags().StringVar(&p_deliveryZipVar, "delivery-zip", "", "deliveryZip Delivery ZIP Code: Postal code of the delivery location.")
 	cmd.Flags().StringVar(&p_domainVar, "domain", "", "domain Domain: Amazon domain to use. Default is www.amazon.com. [allowed: www.amazon.com|www.amazon.de|www.amazon.co.uk|www.amazon.ae|www.amazon.com.au|www.amazon.com.be|www.amazon.com.br|www.amazon.ca|www.amazon.eg|www.amazon.es|www.amazon.fr|www.amazon.ie|www.amazon.in|www.amazon.it|www.amazon.co.jp|www.amazon.com.mx|www.amazon.nl|www.amazon.pl|www.amazon.sa|www.amazon.se|www.amazon.sg|www.amazon.com.tr|www.amazon.co.za]")
 	_ = cmd.RegisterFlagCompletionFunc("domain", func(*cobra.Command, []string, string) ([]string, cobra.ShellCompDirective) {
