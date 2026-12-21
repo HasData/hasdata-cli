@@ -21,20 +21,14 @@ var (
 func newTiktokShopStoreApiCmd() *cobra.Command {
 	var p_nextPageTokenVar string
 	var p_sellerIdVar string
-	var p_sortVar string
 	var p_urlVar string
 
 	cmd := &cobra.Command{
 		Use:   "tiktok-shop-store-api",
 		Short: "TikTok Shop Store API  (10 credits/call)",
-		Long:  "The TikTok Shop Store API returns a TikTok Shop (US) store - rating, followers, sold count, product, review and video counts - and its products in the store's sort orders, with token pagination.\n\nEndpoint: GET https://api.hasdata.com/scrape/tiktok-shop/store\nCost: 10 credits per call.",
+		Long:  "The TikTok Shop Store API returns a TikTok Shop (US) store - rating, followers, sold count, product, review and video counts - and its products, with token pagination.\n\nEndpoint: GET https://api.hasdata.com/scrape/tiktok-shop/store\nCost: 10 credits per call.",
 		Args:  cobra.NoArgs,
 		PreRunE: func(c *cobra.Command, _ []string) error {
-			if c.Flags().Changed("sort") {
-				if err := validateEnumString("sort", p_sortVar, []string{"best_sellers", "new_releases", "price_low_to_high", "price_high_to_low"}); err != nil {
-					return err
-				}
-			}
 			return nil
 		},
 		RunE: func(c *cobra.Command, _ []string) error {
@@ -50,9 +44,6 @@ func newTiktokShopStoreApiCmd() *cobra.Command {
 			if c.Flags().Changed("seller-id") {
 				params.Set("sellerId", p_sellerIdVar)
 			}
-			if c.Flags().Changed("sort") {
-				params.Set("sort", p_sortVar)
-			}
 			if c.Flags().Changed("url") {
 				params.Set("url", p_urlVar)
 			}
@@ -65,10 +56,6 @@ func newTiktokShopStoreApiCmd() *cobra.Command {
 	}
 	cmd.Flags().StringVar(&p_nextPageTokenVar, "next-page-token", "", "nextPageToken Next Page Token: Pagination token returned by the previous response.")
 	cmd.Flags().StringVar(&p_sellerIdVar, "seller-id", "7494222678839887470", "sellerId Seller ID: TikTok Shop seller id, the number at the end of a store URL.")
-	cmd.Flags().StringVar(&p_sortVar, "sort", "", "sort Sort By: Product order in the store. [allowed: best_sellers|new_releases|price_low_to_high|price_high_to_low]")
-	_ = cmd.RegisterFlagCompletionFunc("sort", func(*cobra.Command, []string, string) ([]string, cobra.ShellCompDirective) {
-		return []string{"best_sellers", "new_releases", "price_low_to_high", "price_high_to_low"}, cobra.ShellCompDirectiveNoFileComp
-	})
 	cmd.Flags().StringVar(&p_urlVar, "url", "https://shop.tiktok.com/us/store/nami-matcha/7494222678839887470", "url Store URL: TikTok Shop store URL.")
 
 	return cmd

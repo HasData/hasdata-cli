@@ -23,6 +23,7 @@ func newGoogleFlightsCmd() *cobra.Command {
 	var p_arrivalIdVar string
 	var p_bagsVar int
 	var p_bookingTokenVar string
+	var p_checkedBagsVar int
 	var p_childrenVar int
 	var p_currencyVar string
 	var p_deepSearchVar bool
@@ -95,6 +96,9 @@ func newGoogleFlightsCmd() *cobra.Command {
 			}
 			if c.Flags().Changed("booking-token") {
 				params.Set("bookingToken", p_bookingTokenVar)
+			}
+			if c.Flags().Changed("checked-bags") {
+				params.Set("checkedBags", strconv.Itoa(p_checkedBagsVar))
 			}
 			if c.Flags().Changed("children") {
 				params.Set("children", strconv.Itoa(p_childrenVar))
@@ -183,11 +187,12 @@ func newGoogleFlightsCmd() *cobra.Command {
 	cmd.Flags().IntVar(&p_adultsVar, "adults", 0, "adults Adults: Number of adult passengers (>= 1 if specified).\n")
 	cmd.Flags().StringVar(&p_arrivalIdVar, "arrival-id", "JFK", "arrivalId Arrival airport code / location kgmid: Specifies the arrival airport code (IATA) or location kgmid.\n\n  - **IATA Code**: A 3-letter uppercase code (e.g., 'SFO' for San Francisco, 'LHR' for London Heathrow). Search on [IATA](https://www.iata.org/en/publications/directories/code-search).\n  - **Location kgmid**: A string starting with '/m/', found in Wikidata under \"Freebase ID\" (e.g., '/m/02_286' for New York, NY).\n\nMultiple values can be separated by commas (e.g., 'JFK,LGA,/m/0hptm').\n (required)")
 	_ = cmd.MarkFlagRequired("arrival-id")
-	cmd.Flags().IntVar(&p_bagsVar, "bags", 0, "bags Number of Bags: Number of carry-on bags per passenger.\n")
+	cmd.Flags().IntVar(&p_bagsVar, "bags", 0, "bags Carry-on Bags: Number of carry-on bags per passenger.\n")
 	cmd.Flags().StringVar(&p_bookingTokenVar, "booking-token", "", "bookingToken Booking Token: Used to request booking options for selected flights. This token is found in the flight results and cannot be used with 'departureToken'.\n")
+	cmd.Flags().IntVar(&p_checkedBagsVar, "checked-bags", 0, "checkedBags Checked Bags: Number of checked bags per passenger, with the airlines' bag fees included in prices.\n")
 	cmd.Flags().IntVar(&p_childrenVar, "children", 0, "children Children: Number of child passengers.\n")
 	cmd.Flags().StringVar(&p_currencyVar, "currency", "", "currency Currency: Parameter defines the currency of the returned prices")
-	cmd.Flags().BoolVar(&p_deepSearchVar, "deep-search", false, "deepSearch Deep Search: Enable deep search. Returns the same results as Google Flights in a browser, but takes longer to respond. Default is 'false'.\n")
+	cmd.Flags().BoolVar(&p_deepSearchVar, "deep-search", false, "deepSearch Deep Search: Loads the expanded Other Flights list (equivalent to clicking \"View more flights\"), as default search already returns live browser results. Default is 'false'.\n")
 	cmd.Flags().StringVar(&p_departureIdVar, "departure-id", "LHR", "departureId Departure airport code / location kgmid: Specifies the departure airport code (IATA) or location kgmid.\n\n  - **IATA Code**: A 3-letter uppercase code (e.g., SFO for San Francisco, LHR for London Heathrow). Search on [IATA](https://www.iata.org/en/publications/directories/code-search).\n  - **Location kgmid**: A string starting with '/m/', found in Wikidata under \"Freebase ID\" (e.g., '/m/02_286' for New York, NY).\n\nMultiple values can be separated by commas (e.g., 'JFK,LGA,/m/0hptm').\n (required)")
 	_ = cmd.MarkFlagRequired("departure-id")
 	cmd.Flags().StringVar(&p_departureTokenVar, "departure-token", "", "departureToken Departure Token: Used to select a flight and retrieve return flights for a round trip or the next leg of the itinerary for a multi-city trip.\n")
@@ -204,10 +209,10 @@ func newGoogleFlightsCmd() *cobra.Command {
 	cmd.Flags().IntVar(&p_maxDurationVar, "max-duration", 0, "maxDuration Maximum Flight Duration: The maximum total flight duration in minutes.\n")
 	cmd.Flags().Float64Var(&p_maxPriceVar, "max-price", 0, "maxPrice Maximum Price: Maximum price limit for the flight search, in the selected currency.\n")
 	cmd.Flags().StringVar(&p_multiCityJsonVar, "multi-city-json", "", "multiCityJson Multi-city JSON: This parameter specifies flight details for multi-city trips. It is a JSON string containing multiple flight objects. Each object must include the following fields:\n\n- **departureId** – The departure airport code or location KGMID. Uses the same format as the main 'departureId' parameter.\n- **arrivalId** – The arrival airport code or location KGMID. Uses the same format as the main 'arrivalId' parameter.\n- **date** – The flight date. Uses the same format as the 'outboundDate' parameter.\n- **times** *(optional)* – The time range for the flight. Uses the same format as the 'outboundTimes' parameter.\n")
-	cmd.Flags().StringVar(&p_outboundDateVar, "outbound-date", "2026-12-16", "outboundDate Outbound Date: The outbound travel date in 'yyyy-MM-dd' format.\n (required)")
+	cmd.Flags().StringVar(&p_outboundDateVar, "outbound-date", "2027-01-14", "outboundDate Outbound Date: The outbound travel date in 'yyyy-MM-dd' format.\n (required)")
 	_ = cmd.MarkFlagRequired("outbound-date")
 	cmd.Flags().StringVar(&p_outboundTimesVar, "outbound-times", "", "outboundTimes Outbound Times: Set up to 4 time boundaries (2 for departure, 2 for arrival) to filter flights. Each number represents the start of an hour.\n\nExamples:\n  - '6,20' → 6:00 AM - 9:00 PM departure\n  - '1,15' → 1:00 AM - 4:00 PM departure\n  - '7,18,2,21' → 7:00 AM - 9:00 PM departure, 2:00 AM - 10:00 PM arrival\n")
-	cmd.Flags().StringVar(&p_returnDateVar, "return-date", "2026-12-23", "returnDate Return Date: The return travel date in 'yyyy-MM-dd' format. Required when **type** is 'roundTrip'.\n")
+	cmd.Flags().StringVar(&p_returnDateVar, "return-date", "2027-01-21", "returnDate Return Date: The return travel date in 'yyyy-MM-dd' format. Required when **type** is 'roundTrip'.\n")
 	cmd.Flags().StringVar(&p_returnTimesVar, "return-times", "", "returnTimes Return Times: Set up to 4 time boundaries (2 for departure, 2 for arrival) to filter return flights. Each number represents the start of an hour.\n\nExamples:\n  - '6,20' → 6:00 AM - 9:00 PM departure\n  - '1,15' → 1:00 AM - 4:00 PM departure\n  - '7,18,2,21' → 7:00 AM - 9:00 PM departure, 2:00 AM - 10:00 PM arrival\n")
 	cmd.Flags().BoolVar(&p_showHiddenVar, "show-hidden", false, "showHidden Show Hidden Fares: Indicates whether to include hidden options in the results.\n")
 	cmd.Flags().StringVar(&p_sortByVar, "sort-by", "", "sortBy Sort By: Sort the flight results based on price, departure time, arrival time, etc.\n [allowed: topFlights|price|departureTime|arrivalTime|duration|emissions]")
