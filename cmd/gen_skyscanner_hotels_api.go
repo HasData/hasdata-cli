@@ -103,9 +103,9 @@ func newSkyscannerHotelsApiCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().IntVar(&p_adultsVar, "adults", 2, "adults Adults: The number of adult guests.\n")
-	cmd.Flags().StringVar(&p_checkInDateVar, "check-in-date", "2026-12-16", "checkInDate Check-in Date: The check-in date of the stay.\n (required)")
+	cmd.Flags().StringVar(&p_checkInDateVar, "check-in-date", "2027-01-14", "checkInDate Check-in Date: The check-in date of the stay.\n (required)")
 	_ = cmd.MarkFlagRequired("check-in-date")
-	cmd.Flags().StringVar(&p_checkOutDateVar, "check-out-date", "2026-12-18", "checkOutDate Check-out Date: The check-out date of the stay.\n (required)")
+	cmd.Flags().StringVar(&p_checkOutDateVar, "check-out-date", "2027-01-16", "checkOutDate Check-out Date: The check-out date of the stay.\n (required)")
 	_ = cmd.MarkFlagRequired("check-out-date")
 	cmd.Flags().StringVar(&p_childrenAgesVar, "children-ages", "5,11", "childrenAges Children Ages: A comma-separated list of child guest ages, each from 0 to 17.\n")
 	cmd.Flags().StringVar(&p_currencyVar, "currency", "", "currency Currency: The currency of returned prices.\n [allowed: USD|GBP|EUR|CAD|AUD|INR|BRL|JPY|SGD|AED|MXN]")

@@ -1,8 +1,8 @@
 # Generation Report
 
-Generated at: 2026-12-07T07:06:48Z
+Generated at: 2026-12-21T07:04:14Z
 
-## APIs generated (89)
+## APIs generated (94)
 - airbnb-listing
 - airbnb-property
 - amazon-product
@@ -43,17 +43,22 @@ Generated at: 2026-12-07T07:06:48Z
 - google-immersive-product
 - google-shopping
 - google-flights
+- google-flights-calendar-api
 - google-flights-deals
 - google-hotels
+- google-hotels-calendar-api
 - indeed-job
 - indeed-listing
+- instagram-audio-api
 - instagram-comments
 - instagram-location-api
 - instagram-popular-api
+- instagram-post-api
 - instagram-posts
 - instagram-profile
 - instagram-reels
 - instagram-trending-api
+- naver-serp-api
 - redfin-listing
 - redfin-property
 - shopify-collections
