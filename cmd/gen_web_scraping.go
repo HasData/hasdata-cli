@@ -30,6 +30,7 @@ func newWebScrapingCmd() *cobra.Command {
 	var p_extractEmailsVar bool
 	var p_extractEmailsVarNeg bool
 	var p_extractLinksVar bool
+	var p_extractMetaVar bool
 	var p_extractRulesVarKV []string
 	var p_extractRulesVarJSON jsonOrFile
 	var p_headersVarKV []string
@@ -145,6 +146,9 @@ func newWebScrapingCmd() *cobra.Command {
 			if c.Flags().Changed("extract-links") {
 				body["extractLinks"] = p_extractLinksVar
 			}
+			if c.Flags().Changed("extract-meta") {
+				body["extractMeta"] = p_extractMetaVar
+			}
 			if p_extractRulesVarJSON.changed || c.Flags().Changed("extract-rules") {
 				merged, mErr := mergeKVOverride(p_extractRulesVarJSON.raw, p_extractRulesVarKV)
 				if mErr != nil {
@@ -228,6 +232,7 @@ func newWebScrapingCmd() *cobra.Command {
 	cmd.Flags().BoolVar(&p_extractEmailsVar, "extract-emails", true, "extractEmails Extract Emails: Extract emails from the page.")
 	cmd.Flags().BoolVar(&p_extractEmailsVarNeg, "no-"+"extract-emails", false, "disable --extract-emails")
 	cmd.Flags().BoolVar(&p_extractLinksVar, "extract-links", false, "extractLinks Extract Links: Extract links from the page.")
+	cmd.Flags().BoolVar(&p_extractMetaVar, "extract-meta", false, "extractMeta Extract Metadata: Return the page's title, description, language, canonical URL, OpenGraph and Twitter tags and parsed JSON-LD in 'metadata'.")
 	cmd.Flags().StringArrayVar(&p_extractRulesVarKV, "extract-rules", nil, "extractRules Extraction Rules: Rules for extracting specific data from the page. For example: '{ \"title\": \"h1\", \"link_href\": \"a#link @href\", \"page_text\": \"body\" }'\n")
 	cmd.Flags().Var(&p_extractRulesVarJSON, "extract-rules-json", "extractRules Extraction Rules as raw JSON, @file, or -")
 	cmd.Flags().StringArrayVar(&p_headersVarKV, "headers", nil, "headers Headers: Optional custom headers to send with the request.")
@@ -251,7 +256,7 @@ func newWebScrapingCmd() *cobra.Command {
 	cmd.Flags().BoolVar(&p_removeBase64ImagesVar, "remove-base64-images", false, "removeBase64Images Remove Base64 Images: If set to 'true', any images embedded as base64-encoded strings will be removed from the output.\nUseful for reducing response size or when base64 images are not needed.\n")
 	cmd.Flags().BoolVar(&p_screenshotVar, "screenshot", true, "screenshot Screenshot: Whether to take a screenshot of the page.")
 	cmd.Flags().BoolVar(&p_screenshotVarNeg, "no-"+"screenshot", false, "disable --screenshot")
-	cmd.Flags().StringVar(&p_urlVar, "url", "https://example.com", "url URL: The URL of the web page to scrape. (required)")
+	cmd.Flags().StringVar(&p_urlVar, "url", "https://example.com", "url URL: The URL of the web page to scrape. A PDF, Word, Excel, PowerPoint, OpenDocument or RTF file is returned as its text. (required)")
 	_ = cmd.MarkFlagRequired("url")
 	cmd.Flags().IntVar(&p_waitVar, "wait", 0, "wait Wait For A Time: Time in milliseconds to wait after the page load.")
 	cmd.Flags().StringVar(&p_waitForVar, "wait-for", "", "waitFor Wait For CSS Selector: CSS selector to wait for before scraping.")
