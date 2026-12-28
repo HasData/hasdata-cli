@@ -1,14 +1,16 @@
 # Generation Report
 
-Generated at: 2026-12-21T07:04:14Z
+Generated at: 2026-12-28T07:05:08Z
 
-## APIs generated (94)
+## APIs generated (96)
 - airbnb-listing
 - airbnb-property
 - amazon-product
 - amazon-search
 - amazon-seller
 - amazon-seller-products
+- web-crawl-api
+- web-map-api
 - web-scraping
 - baidu-serp-api
 - bing-serp

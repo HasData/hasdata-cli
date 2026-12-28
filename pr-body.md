@@ -1,35 +1,25 @@
 ## Changes
 
- GENERATION_REPORT.md              |   9 +++-
- cmd/gen_airbnb_listing.go         |   4 +-
- cmd/gen_amazon_product.go         |  12 ++++-
- cmd/gen_amazon_search.go          |  12 ++++-
- cmd/gen_booking_place.go          |   4 +-
- cmd/gen_booking_search.go         |   4 +-
- cmd/gen_google_flights.go         |  13 +++--
- cmd/gen_google_hotels.go          |   4 +-
- cmd/gen_google_serp_light.go      |  15 ++++++
- cmd/gen_instagram_comments.go     |   2 +-
- cmd/gen_skyscanner_flights_api.go |   4 +-
- cmd/gen_skyscanner_hotels_api.go  |   4 +-
- cmd/gen_tiktok_discover_api.go    |  10 +---
- cmd/gen_tiktok_shop_store_api.go  |  15 +-----
- internal/gen/spec-hash.txt        |   2 +-
- pr-body.md                        | 100 --------------------------------------
- 16 files changed, 69 insertions(+), 145 deletions(-)
+ GENERATION_REPORT.md       |   6 ++-
+ cmd/gen_web_scraping.go    |   7 ++-
+ internal/gen/spec-hash.txt |   2 +-
+ pr-body.md                 | 118 ---------------------------------------------
+ 4 files changed, 11 insertions(+), 122 deletions(-)
 
 ## Generation Report
 # Generation Report
 
-Generated at: 2026-12-21T07:04:14Z
+Generated at: 2026-12-28T07:05:08Z
 
-## APIs generated (94)
+## APIs generated (96)
 - airbnb-listing
 - airbnb-property
 - amazon-product
 - amazon-search
 - amazon-seller
 - amazon-seller-products
+- web-crawl-api
+- web-map-api
 - web-scraping
 - baidu-serp-api
 - bing-serp
