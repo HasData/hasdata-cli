@@ -14,6 +14,10 @@ export HASDATA_API_KEY=hd_xxx
 hasdata google-serp --q "best espresso machine 2026"
 ```
 
+HasData is a web scraping API for high-volume structured data, with [ready APIs for more than 30 sources](https://hasdata.com/apis/?utm_source=github&utm_medium=syndication&utm_campaign=hasdata-cli&utm_content=readme-link) under one key. Each API subcommand calls one of them, and its flags are the API parameters written in kebab-case.
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=hasdata-cli&utm_content=readme-link) · [CLI documentation](https://docs.hasdata.com/cli?utm_source=github&utm_medium=syndication&utm_campaign=hasdata-cli&utm_content=readme-link)
+
 ---
 
 ## Why a CLI?
