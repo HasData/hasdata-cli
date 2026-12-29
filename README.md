@@ -24,7 +24,7 @@ HasData is a web scraping API for high-volume structured data, with [ready APIs 
 
 - **Agents & tool use** — drop `hasdata <api>` into LangChain, LlamaIndex, CrewAI, or your own agent loop as a shell tool. Stable JSON in, stable JSON out.
 - **RAG ingestion** — stream fresh Google, Amazon, Zillow, and arbitrary web data into your vector store from a cron job or a `Makefile`, no backend required.
-- **Prompt-time grounding** — `hasdata google-serp ... | jq .organic_results` ➜ into a system prompt to cut hallucinations on current events, product pricing, real-estate comps, reviews.
+- **Prompt-time grounding** — `hasdata google-serp ... | jq .organicResults` ➜ into a system prompt to cut hallucinations on current events, product pricing, real-estate comps, reviews.
 - **Dataset building** — parallel GNU-`xargs` invocations produce JSONL for LLM fine-tuning or evals.
 - **Humans too** — one-off lookups from your terminal, full `--help` for every flag, tab-completion for every enum.
 
@@ -57,12 +57,12 @@ hasdata google-serp --q "langchain vs llamaindex" --gl us --pretty
 # Render + scrape any URL (JS, proxies, markdown output, AI extraction)
 hasdata web-scraping \
   --url "https://news.ycombinator.com" \
-  --output-format markdown \
+  --output-format markdown --output-format json \
   --ai-extract-rules-json '{"top_story":{"type":"string","description":"headline of the top story"}}' \
   --pretty
 
 # Amazon product lookup for price monitoring / comparison
-hasdata amazon-product --asin B08N5WRWNW --pretty
+hasdata amazon-product --asin B0D1XD1ZV3 --pretty
 
 # Zillow listings with complex filters
 hasdata zillow-listing \
@@ -111,7 +111,7 @@ Feed `tool_spec` to Claude / GPT / Gemini tool calling — zero Python dependenc
 ```sh
 for q in "$@"; do
   hasdata google-serp --q "$q" --num 50 --raw \
-    | jq -c '.organic_results[] | {url:.link, title, snippet}' \
+    | jq -c '.organicResults[] | {url:.link, title, snippet}' \
     >> serp-corpus.jsonl
 done
 ```
@@ -122,7 +122,7 @@ Point your embedder at `serp-corpus.jsonl`.
 
 ```sh
 CONTEXT=$(hasdata google-serp --q "latest gpu benchmarks" --num 5 --raw \
-  | jq -r '.organic_results[] | "- \(.title): \(.snippet)"')
+  | jq -r '.organicResults[] | "- \(.title): \(.snippet)"')
 llm "Answer using this context only:\n$CONTEXT\n\nQuestion: what's the fastest consumer GPU right now?"
 ```
 
