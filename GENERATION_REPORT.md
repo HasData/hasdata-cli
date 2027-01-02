@@ -1,8 +1,8 @@
 # Generation Report
 
-Generated at: 2026-12-28T07:05:08Z
+Generated at: 2027-01-02T07:03:21Z
 
-## APIs generated (96)
+## APIs generated (102)
 - airbnb-listing
 - airbnb-property
 - amazon-product
@@ -61,6 +61,8 @@ Generated at: 2026-12-28T07:05:08Z
 - instagram-reels
 - instagram-trending-api
 - naver-serp-api
+- realtor-listing
+- realtor-property
 - redfin-listing
 - redfin-property
 - shopify-collections
@@ -99,3 +101,7 @@ Generated at: 2026-12-28T07:05:08Z
 - youtube-video-api
 - zillow-listing
 - zillow-property
+- ebay-product
+- ebay-reviews
+- ebay-search
+- ebay-seller

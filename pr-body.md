@@ -1,17 +1,17 @@
 ## Changes
 
- GENERATION_REPORT.md       |   6 ++-
- cmd/gen_web_scraping.go    |   7 ++-
+ GENERATION_REPORT.md       |  10 ++++-
+ cmd/gen_google_flights.go  |   4 +-
  internal/gen/spec-hash.txt |   2 +-
- pr-body.md                 | 118 ---------------------------------------------
- 4 files changed, 11 insertions(+), 122 deletions(-)
+ pr-body.md                 | 108 ---------------------------------------------
+ 4 files changed, 11 insertions(+), 113 deletions(-)
 
 ## Generation Report
 # Generation Report
 
-Generated at: 2026-12-28T07:05:08Z
+Generated at: 2027-01-02T07:03:21Z
 
-## APIs generated (96)
+## APIs generated (102)
 - airbnb-listing
 - airbnb-property
 - amazon-product
@@ -70,6 +70,8 @@ Generated at: 2026-12-28T07:05:08Z
 - instagram-reels
 - instagram-trending-api
 - naver-serp-api
+- realtor-listing
+- realtor-property
 - redfin-listing
 - redfin-property
 - shopify-collections
@@ -108,3 +110,7 @@ Generated at: 2026-12-28T07:05:08Z
 - youtube-video-api
 - zillow-listing
 - zillow-property
+- ebay-product
+- ebay-reviews
+- ebay-search
+- ebay-seller
